@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>PNR TECHNOLOGIES – Online Services</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background: #CDCBD6;  /* soft gray background */
+      color: #151060;       /* dark navy for text */
+      line-height: 1.6;
+      padding-bottom: 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1rem; position: relative; z-index: 10; }
+
+    /* ---------- Animated background shapes (transparent & floating) ---------- */
+    .shape {
+      position: fixed;
+      background: rgba(90, 70, 146, 0.1); /* #5A4692 with low opacity */
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: 0;
+      animation: float 20s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .shape1 {
+      width: 300px; height: 300px;
+      background: rgba(25, 117, 202, 0.15); /* #1975CA */
+      top: 10%; left: 5%;
+      animation-duration: 25s;
+    }
+    .shape2 {
+      width: 400px; height: 400px;
+      background: rgba(90, 70, 146, 0.1); /* #5A4692 */
+      bottom: 5%; right: 10%;
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      animation-duration: 30s;
+      animation-delay: -5s;
+    }
+    .shape3 {
+      width: 250px; height: 250px;
+      background: rgba(21, 16, 96, 0.12); /* #151060 */
+      top: 40%; right: 20%;
+      border-radius: 30% 70% 50% 50% / 30% 30% 70% 70%;
+      animation-duration: 22s;
+      animation-delay: -2s;
+    }
+    .shape4 {
+      width: 350px; height: 350px;
+      background: rgba(25, 117, 202, 0.1); /* #1975CA */
+      bottom: 20%; left: 15%;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation-duration: 28s;
+      animation-delay: -10s;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(30px, -20px) rotate(120deg) scale(1.1); }
+      66% { transform: translate(-20px, 30px) rotate(240deg) scale(0.9); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    /* Header – dark navy to purple gradient */
+    header {
+      background: linear-gradient(135deg, #151060, #5A4692);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 10px 30px rgba(21, 16, 96, 0.4);
+      position: sticky; top: 0; z-index: 999;
+      border-bottom: 3px solid #1975CA;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .logo h1 { 
+      font-size: 2.2rem; 
+      color: white;
+      letter-spacing: -0.5px;
+      text-shadow: 2px 2px 0 #5A4692;
+    }
+    nav ul {
+      display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem;
+      list-style: none;
+    }
+    nav a {
+      color: white; text-decoration: none; font-weight: 600;
+      font-size: 1rem; padding: 0.3rem 0; 
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+    }
+    nav a:hover, nav a.active { 
+      border-bottom-color: #1975CA; 
+      transform: translateY(-2px);
+    }
+
+    main { min-height: 65vh; padding: 2rem 0; animation: fadeInUp 0.8s ease-out; position: relative; z-index: 10; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 4rem 2rem 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(21, 16, 96, 0.2), 0 0 0 2px #5A4692 inset;
+      border: 2px solid #1975CA;
+    }
+    .hero h2 { 
+      font-size: 3.2rem; 
+      margin-bottom: 0.5rem; 
+      background: linear-gradient(135deg, #1975CA, #5A4692);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p { font-size: 1.6rem; margin-bottom: 2rem; color: #151060; font-weight: 500; }
+    .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+    /* Alert ticker */
+    .alert-ticker {
+      background: #151060;
+      border-radius: 60px;
+      padding: 0.8rem 1.5rem;
+      margin-top: 2rem;
+      border: 2px solid #1975CA;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      font-weight: 600;
+      color: white;
+    }
+    .alert-ticker marquee {
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .alert-ticker span {
+      display: inline-block;
+      background: #1975CA;
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin: 0 0.5rem;
+      font-weight: 700;
+    }
+
+    /* ---------- Professional Button Types ---------- */
+    .btn {
+      padding: 0.8rem 2rem; border-radius: 60px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: 0.3s; border: none; cursor: pointer;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .btn-primary { background: #1975CA; color: white; border: 2px solid #1975CA; }
+    .btn-primary:hover { background: #5A4692; border-color: #5A4692; transform: translateY(-4px); box-shadow: 0 15px 30px #1975CA; }
+    .btn-outline { background: transparent; color: #151060; border: 2px solid #1975CA; }
+    .btn-outline:hover { background: #1975CA; color: white; transform: translateY(-4px); }
+    .btn-wa { background: #25D366; color: white; border: 2px solid #25D366; } /* WhatsApp green */
+    .btn-wa:hover { background: #128C7E; border-color: #128C7E; transform: translateY(-4px); }
+    .btn-toggle { background: #5A4692; color: white; border: 2px solid #5A4692; }
+    .btn-toggle:hover { background: #1975CA; border-color: #1975CA; transform: translateY(-4px); }
+    .btn-dropdown { background: white; color: #151060; border: 2px solid #5A4692; display: flex; align-items: center; gap: 0.5rem; }
+    .btn-dropdown:after { content: "▼"; font-size: 0.8rem; }
+    .btn-dropdown:hover { background: #5A4692; color: white; }
+
+    /* Quick action buttons row */
+    .quick-buttons {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 2rem 0;
+    }
+    .quick-buttons .btn { min-width: 120px; }
+
+    /* Cards */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(5px);
+      border-radius: 36px; padding: 2rem 1.8rem;
+      box-shadow: 0 15px 30px rgba(21, 16, 96, 0.15);
+      transition: 0.4s;
+      border: 2px solid #5A4692;
+      color: #151060;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(21, 16, 96, 0.3);
+      border-color: #1975CA;
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.5rem; color: #151060; }
+    .card p { color: #151060; margin-bottom: 1.5rem; }
+    .card-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* Accordion */
+    .accordion-section { margin: 3rem 0; }
+    .accordion-item {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      border: 2px solid #5A4692;
+      overflow: hidden;
+    }
+    .accordion-header {
+      background: rgba(205, 203, 214, 0.5);
+      padding: 1.2rem 2rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #151060;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .accordion-header:hover {
+      background: #1975CA;
+      color: white;
+    }
+    .accordion-icon { font-size: 1.8rem; transition: transform 0.3s; }
+    .accordion-content {
+      max-height: 0;
+      padding: 0 2rem;
+      background: transparent;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 400px;
+      padding: 1.5rem 2rem;
+    }
+    .accordion-item.active .accordion-icon { transform: rotate(45deg); }
+
+    /* Detail section */
+    .detail-section {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 48px; padding: 2.8rem; margin: 2rem 0;
+      box-shadow: 0 20px 40px rgba(21,16,96,0.2);
+      border: 2px solid #5A4692;
+      color: #151060;
+    }
+    .detail-section h2 { 
+      margin-bottom: 1.5rem; 
+      border-left: 8px solid #1975CA; padding-left: 1.5rem;
+      font-size: 2.2rem;
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.8rem; margin: 2rem 0; }
+    .meta-item { background: rgba(205,203,214,0.6); padding: 1.8rem; border-radius: 28px; border-left: 5px solid #1975CA; backdrop-filter: blur(5px); }
+    .fee-table { width: 100%; border-collapse: collapse; margin: 2rem 0; border-radius: 28px; overflow: hidden; box-shadow: 0 10px 20px rgba(21,16,96,0.2); }
+    .fee-table th { background: #5A4692; color: white; padding: 1.2rem; }
+    .fee-table td { background: rgba(205,203,214,0.6); padding: 1rem; border-bottom: 1px solid #1975CA; }
+
+    /* floating buttons */
+    .floating-buttons {
+      position: fixed; bottom: 25px; right: 25px; display: flex; flex-direction: column; gap: 12px; z-index: 1000;
+    }
+    .float-btn {
+      width: 70px; height: 70px; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 15px 35px rgba(21,16,96,0.4);
+      font-size: 14px; font-weight: bold; text-decoration: none; text-align: center;
+      transition: 0.3s; border: 2px solid #1975CA; cursor: pointer;
+      color: white;
+      animation: bounce 3s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-btn:hover { transform: scale(1.15) rotate(5deg); border-color: #5A4692; }
+    .float-btn.whatsapp { background: #25D366; border-color: #25D366; }
+    .float-btn.call { background: #1975CA; }
+    .float-btn.message { background: #5A4692; }
+    .float-btn.pay { background: #151060; }
+
+    /* Document upload */
+    .upload-area {
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+      border: 2px dashed #1975CA; border-radius: 30px; padding: 2rem;
+      text-align: center; margin: 2rem 0;
+    }
+    .upload-area input[type="file"] { display: none; }
+    .upload-label {
+      background: #1975CA; color: white; padding: 0.8rem 2rem; border-radius: 60px;
+      cursor: pointer; display: inline-block; font-weight: 600;
+    }
+    .upload-label:hover { background: #5A4692; }
+
+    /* admin, forms */
+    .admin-section { background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 48px; padding: 2rem; border: 2px solid #5A4692; }
+    .service-row { background: rgba(205,203,214,0.6); padding: 1.2rem; border-radius: 30px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border-left: 6px solid #1975CA; }
+    input, textarea, select { width: 100%; padding: 1rem; border: 2px solid #1975CA; border-radius: 30px; margin-bottom: 1.2rem; background: rgba(255,255,255,0.9); color: #151060; font-size: 1rem; }
+    input:focus, textarea:focus { border-color: #5A4692; outline: none; box-shadow: 0 0 0 4px rgba(90,70,146,0.2); }
+    .footer {
+      background: linear-gradient(135deg, #151060, #5A4692);
+      color: white; padding: 2.5rem 0; margin-top: 4rem;
+      border-top: 4px solid #1975CA;
+      position: relative; z-index: 10;
+    }
+    .footer a { color: white; text-decoration: none; font-weight: 600; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #151060; color: white; padding: 1rem 2.5rem; border-radius: 60px; z-index: 2000; border: 2px solid #1975CA; animation: slideUp 0.3s; }
+    @keyframes slideUp { from { bottom: 50px; opacity: 0; } to { bottom: 100px; opacity: 1; } }
+    .hidden { display: none; }
+    .login-box { max-width: 450px; margin: 2rem auto; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 48px; padding: 2.5rem; border: 2px solid #5A4692; }
+    .admin-tabs { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .admin-tab { padding: 0.8rem 2rem; border-radius: 40px; background: #1975CA; color: white; cursor: pointer; border: 2px solid transparent; font-weight: 600; transition: 0.3s; }
+    .admin-tab.active { background: #5A4692; border-color: #1975CA; transform: scale(1.05); }
+    .admin-tab:hover { background: #5A4692; }
+    .section-heading { color: #151060; margin: 2rem 0 1rem; font-size: 1.8rem; border-left: 6px solid #1975CA; padding-left: 1rem; }
+  </style>
+</head>
+<body>
+  <!-- Animated background shapes (transparent) -->
+  <div class="shape shape1"></div>
+  <div class="shape shape2"></div>
+  <div class="shape shape3"></div>
+  <div class="shape shape4"></div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <h1>PNR TECHNOLOGIES</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#exam-notifications" class="nav-link">Entrance Exams</a></li>
+          <li><a href="#pan-services" class="nav-link">Pan Apply</a></li>   <!-- updated -->
+          <li><a href="#jobs" class="nav-link">Jobs</a></li>
+          <li><a href="#training" class="nav-link">Training</a></li>
+          <li><a href="#groups-apply" class="nav-link">Groups</a></li>      <!-- updated -->
+          <li><a href="#payments" class="nav-link">Pay</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="#refund" class="nav-link">Refund</a></li>
+          <li><a href="#login" class="nav-link">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content"></main>
+
+  <!-- floating action buttons (Quick Contact) -->
+  <div class="floating-buttons">
+    <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I%20need%20help%20with%20online%20services.%20Please%20guide%20me." target="_blank" class="float-btn whatsapp" title="WhatsApp">WA</a>
+    <a href="tel:+918555064635" class="float-btn call" title="Call Now">CALL</a>
+    <a href="#" id="floating-send-message" class="float-btn message" title="Send Message">MSG</a>
+    <a href="#payments" class="float-btn pay" title="Pay Now">PAY</a>
+  </div>
+
+  <footer class="footer">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div>© 2025 PNR TECHNOLOGIES All rights reserved.</div>
+      <div>
+        <a href="#admin">Admin</a> | 
+        <a href="#privacy">Privacy</a> | 
+        <a href="#terms">Terms</a> | 
+        <a href="#refund">Refund</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- DATA (default + localStorage) ----------
+      const defaultServices = [
+        { id: 'icet', name: 'ICET (Integrated Common Entrance Test)', category: 'exam', overview: 'TS ICET is for MBA/MCA admissions.', eligibility: 'Graduate with 50% (45% for reserved).', documents: ['Aadhaar', 'SSC memo', 'Intermediate memo', 'Degree provisional', 'Caste certificate if applicable'], process: 'Apply online at official website, upload docs, pay fee, download hall ticket.', dates: { start: '2025-03-10', end: '2025-04-30', lateFee: '2025-05-10' }, fees: { oc: 800, bc: 700, sc: 500, st: 500 }, officialUrl: 'https://icet.tsche.ac.in', notificationUrl: '#', faqs: [{q:'Eligibility for ICET?',a:'Graduation with 50%'}] },
+        { id: 'eapcet', name: 'EAPCET (Engineering, Agriculture Entrance)', category: 'exam', overview: 'For engineering & agriculture courses.', eligibility: 'Intermediate with MPC/BiPC etc.', documents: ['Aadhaar', 'Memo', 'Caste'], process: 'Online application.', dates: { start: '2025-03-01', end: '2025-04-15', lateFee: '' }, fees: { oc: 900, bc: 800, sc: 600, st: 600 }, officialUrl: '#', notificationUrl: '#' },
+        { id: 'polycet', name: 'POLYCET (Polytechnic Entrance)', category: 'exam', overview: 'For diploma admissions.', eligibility: 'SSC passed.', documents: ['SSC', 'Aadhaar'], process: 'Apply online.', dates: { start: '2025-04-01', end: '2025-05-20', lateFee: '' }, fees: { oc: 500, bc: 400, sc: 300, st: 300 }, officialUrl: '#', notificationUrl: '#' },
+        { id: 'new-pan', name: 'New PAN Card', category: 'pan', overview: 'Apply for a new PAN.', eligibility: 'Indian citizen', documents: ['Aadhaar', 'Proof of identity', 'Address proof'], process: 'Fill form, upload photo, pay fee.', dates: { start: '', end: '' }, fees: { general: 110 }, officialUrl: 'https://www.tin-nsdl.com', notificationUrl: '' },
+        { id: 'pan-correction', name: 'PAN Correction / Update', category: 'pan', overview: 'Update details on PAN.', eligibility: 'Existing PAN holder', documents: ['Existing PAN', 'Aadhaar'], process: 'Fill correction form.', fees: { general: 110 }, officialUrl: 'https://www.tin-nsdl.com' },
+        { id: 'aadhaar-link', name: 'PAN-Aadhaar Linking', category: 'pan', overview: 'Link PAN with Aadhaar', eligibility: 'Must have both', documents: ['PAN', 'Aadhaar'], process: 'Online at income tax portal.', fees: { general: 0 }, officialUrl: 'https://www.incometax.gov.in' },
+        { id: 'certificate-assistance', name: 'Certificate Assistance (Caste / Income / Domicile)', category: 'telangana', overview: 'Apply for various certificates via MeeSeva.', eligibility: 'Resident of Telangana', documents: ['Aadhaar', 'Ration card'], process: 'We fill and submit online.', fees: { general: 50 }, officialUrl: 'https://meeseva.telangana.gov.in' },
+        { id: 'application-correction', name: 'Application Corrections (Various Exams)', category: 'telangana', overview: 'Help to edit submitted forms.', eligibility: 'As per exam', documents: ['Previous application'], process: 'We guide and submit correction.' },
+        // ========== ADDITIONAL PAPERLESS SERVICES ==========
+        { id: 'income-certificate', name: 'Income Certificate (MeeSeva)', category: 'telangana', overview: 'Apply for income certificate online via MeeSeva.', eligibility: 'Resident of Telangana', documents: ['Aadhaar', 'Ration card', 'Passport size photo'], process: 'We fill the application and upload documents.', dates: { start: '', end: '', lateFee: '' }, fees: { general: 50 }, officialUrl: 'https://meeseva.telangana.gov.in', notificationUrl: '', faqs: [{q:'How long does it take?', a:'Usually 7-15 days.'}] },
+        { id: 'caste-certificate', name: 'Caste Certificate (MeeSeva)', category: 'telangana', overview: 'Apply for caste certificate (BC/SC/ST) online.', eligibility: 'Resident of Telangana belonging to reserved category.', documents: ['Aadhaar', 'Ration card', 'Self declaration', 'Photo'], process: 'Online application through MeeSeva.', fees: { general: 50 }, officialUrl: 'https://meeseva.telangana.gov.in' },
+        { id: 'domicile-certificate', name: 'Domicile / Residence Certificate', category: 'telangana', overview: 'Certificate to prove residence in Telangana.', eligibility: 'Resident of Telangana', documents: ['Aadhaar', 'Ration card', 'Voter ID', 'Photo'], process: 'Apply online via MeeSeva.', fees: { general: 50 }, officialUrl: 'https://meeseva.telangana.gov.in' },
+        { id: 'birth-certificate', name: 'Birth Certificate (Municipality / GHMC)', category: 'telangana', overview: 'Apply for birth certificate online.', eligibility: 'Birth registered in Telangana.', documents: ['Hospital discharge summary', 'Aadhaar of parents', 'Proof of address'], process: 'Online application through CDMA / GHMC portal.', fees: { general: 25 }, officialUrl: 'https://ghmc.gov.in' },
+        { id: 'death-certificate', name: 'Death Certificate', category: 'telangana', overview: 'Apply for death certificate.', eligibility: 'Death registered in Telangana.', documents: ['Medical certificate', 'Aadhaar of informant', 'Proof of death'], process: 'Online application via municipal portal.', fees: { general: 25 } },
+        { id: 'driving-licence', name: 'Driving Licence (Learner / Permanent)', category: 'telangana', overview: 'Apply for DL online through Parivahan.', eligibility: 'Age 18+', documents: ['Aadhaar', 'Address proof', 'Photo', 'Medical certificate'], process: 'Online application on Sarathi portal.', fees: { 'Learner': 150, 'Permanent': 600 }, officialUrl: 'https://parivahan.gov.in' },
+        { id: 'vehicle-registration', name: 'Vehicle Registration (RC)', category: 'telangana', overview: 'Register new vehicle or transfer ownership.', eligibility: 'Vehicle owner', documents: ['Invoice', 'Insurance', 'Aadhaar', 'PAN'], process: 'Assistance in filling Form 20 and online submission.', fees: { general: 'Varies by vehicle' }, officialUrl: 'https://parivahan.gov.in' },
+        { id: 'electricity-bill', name: 'Electricity Bill Payment (TSSPDCL)', category: 'telangana', overview: 'Pay electricity bills online.', eligibility: 'Consumer of TSSPDCL', documents: ['Consumer number'], process: 'We help you pay via official portal.', fees: { general: 0 }, officialUrl: 'https://www.tssouthernpower.com' },
+        { id: 'water-bill', name: 'Water Bill Payment (Hyderabad)', category: 'telangana', overview: 'Pay water bills online for HMWSSB.', eligibility: 'Consumer of HMWSSB', documents: ['Consumer number'], process: 'Online payment assistance.', fees: { general: 0 }, officialUrl: 'https://www.hyderabadwater.gov.in' },
+        { id: 'land-pahani', name: 'Land Records (Pahani / Adangal)', category: 'telangana', overview: 'View and download land records.', eligibility: 'Land owner', documents: ['Survey number', 'Village name'], process: 'Assistance in retrieving Pahani from Dharani portal.', fees: { general: 30 }, officialUrl: 'https://dharani.telangana.gov.in' },
+        { id: 'passport', name: 'Passport Application Assistance', category: 'telangana', overview: 'Help with passport application.', eligibility: 'Indian citizen', documents: ['Aadhaar', 'PAN', 'Birth certificate', 'Address proof'], process: 'We guide through online application on Passport Seva.', fees: { general: 100 }, officialUrl: 'https://passportindia.gov.in' },
+        { id: 'ration-card', name: 'Ration Card (New / Correction)', category: 'telangana', overview: 'Apply for new ration card or update details.', eligibility: 'Resident of Telangana', documents: ['Aadhaar', 'Address proof', 'Family photo'], process: 'Online application via Civil Supplies portal.', fees: { general: 50 }, officialUrl: 'https://epds.telangana.gov.in' },
+        { id: 'voter-id', name: 'Voter ID (New / Correction)', category: 'telangana', overview: 'Apply for Voter ID online.', eligibility: 'Age 18+', documents: ['Aadhaar', 'Address proof', 'Photo'], process: 'Form filling on National Voters Service Portal.', fees: { general: 0 }, officialUrl: 'https://voters.eci.gov.in' },
+        { id: 'ayushman-card', name: 'Ayushman Bharat / Aarogyasri Card', category: 'telangana', overview: 'Apply for health insurance card.', eligibility: 'BPL families', documents: ['Ration card', 'Aadhaar'], process: 'Enrollment through CSC or MeeSeva.', fees: { general: 0 }, officialUrl: 'https://www.aarogyasri.telangana.gov.in' },
+        { id: 'epass', name: 'ePass (Transport Pass for Students)', category: 'telangana', overview: 'Apply for student bus pass.', eligibility: 'School/College students', documents: ['Aadhaar', 'Bonafide certificate', 'Photo'], process: 'Online application via TSRTC portal.', fees: { general: 30 }, officialUrl: 'https://www.tsrtconline.in' },
+        { id: 'digital-seva', name: 'Digital Seva / CSC Services', category: 'telangana', overview: 'Various government-to-citizen services.', eligibility: 'Varies', documents: ['As per service'], process: 'We assist in applying for any CSC service.', fees: { general: 'Varies' } }
+      ];
+
+      const defaultJobDrives = [
+        { id: 'wipro-walkin', company: 'Wipro', role: 'Customer Support', location: 'Hyderabad', date: '2025-03-15', time: '10:00 AM - 2:00 PM', eligibility: 'Any graduate', contact: 'walkin@wipro.com' },
+        { id: 'tcs-drive', company: 'TCS', role: 'Software Engineer', location: 'Hyderabad', date: '2025-03-20', time: '9:00 AM onwards', eligibility: 'BE/BTech 2024/2025', contact: 'tcs@careers.com' },
+        { id: 'techmahindra', company: 'Tech Mahindra', role: 'Technical Support', location: 'Hyderabad', date: '2025-03-18', time: '11:00 AM', eligibility: 'Any graduate with good communication', contact: 'techm.hyd@careers' },
+        { id: 'genpact', company: 'Genpact', role: 'Process Associate', location: 'Hyderabad', date: '2025-03-22', time: '10:30 AM', eligibility: 'Graduate (2023/2024)', contact: 'genpact.hr@genpact.com' },
+        { id: 'amazon', company: 'Amazon', role: 'Warehouse Associate', location: 'Hyderabad', date: '2025-03-25', time: '8:00 AM - 12:00 PM', eligibility: '10th/12th pass', contact: 'amazon.jobs@amazon.in' }
+      ];
+
+      const defaultTrainings = [
+        { id: 'python-training', title: 'Python Full Stack', provider: 'PNR Tech Academy', duration: '3 months', mode: 'Online', fee: '₹8,000', overview: 'Learn Python, Django, Flask with projects.' },
+        { id: 'pro-excel', title: 'Pro Excel Training', provider: 'PNR Tech Academy', duration: '1 month', mode: 'Online', fee: '₹3,500', overview: 'Advanced Excel, formulas, pivot tables, macros, and data analysis.' }
+      ];
+
+      const defaultGroups = [
+        { id: 'ssc-cgl', board: 'SSC', exam: 'Combined Graduate Level (CGL) 2025', lastDate: '2025-05-15', eligibility: 'Bachelor\'s degree', applyLink: 'https://ssc.nic.in', description: 'Recruitment for Group B & C posts.' },
+        { id: 'ssc-chsl', board: 'SSC', exam: 'CHSL 2025', lastDate: '2025-04-30', eligibility: '12th pass', applyLink: 'https://ssc.nic.in', description: 'Lower Division Clerk, Postal Assistant etc.' },
+        { id: 'ssc-gd', board: 'SSC', exam: 'GD Constable 2025', lastDate: '2025-06-10', eligibility: '10th pass', applyLink: 'https://ssc.nic.in', description: 'General Duty constable in CAPFs.' },
+        { id: 'ssc-mts', board: 'SSC', exam: 'Multi-Tasking Staff (MTS) 2025', lastDate: '2025-07-20', eligibility: '10th pass', applyLink: 'https://ssc.nic.in', description: 'Non-technical posts.' },
+        { id: 'rrb-ntpc', board: 'RRB', exam: 'NTPC Graduate 2025', lastDate: '2025-05-05', eligibility: 'Graduate', applyLink: 'https://rrbcdg.gov.in', description: 'Non-Technical Popular Categories.' },
+        { id: 'rrb-group-d', board: 'RRB', exam: 'Group D 2025', lastDate: '2025-04-25', eligibility: '10th pass', applyLink: 'https://rrbcdg.gov.in', description: 'Level 1 posts.' },
+        { id: 'rrb-alp', board: 'RRB', exam: 'Assistant Loco Pilot (ALP) 2025', lastDate: '2025-06-01', eligibility: 'ITI/Diploma', applyLink: 'https://rrbcdg.gov.in', description: 'Technician posts.' },
+        { id: 'rrb-je', board: 'RRB', exam: 'Junior Engineer (JE) 2025', lastDate: '2025-06-15', eligibility: 'Diploma/Degree in Engineering', applyLink: 'https://rrbcdg.gov.in', description: 'Engineering posts.' }
+      ];
+
+      let services = [];
+      let jobDrives = [];
+      let trainings = [];
+      let groups = [];
+      let transactions = [];
+
+      function loadData() {
+        try {
+          const savedServices = localStorage.getItem('pnr_services');
+          services = savedServices ? JSON.parse(savedServices) : JSON.parse(JSON.stringify(defaultServices));
+          const savedJobs = localStorage.getItem('pnr_jobs');
+          jobDrives = savedJobs ? JSON.parse(savedJobs) : JSON.parse(JSON.stringify(defaultJobDrives));
+          const savedTrainings = localStorage.getItem('pnr_trainings');
+          trainings = savedTrainings ? JSON.parse(savedTrainings) : JSON.parse(JSON.stringify(defaultTrainings));
+          const savedGroups = localStorage.getItem('pnr_groups');
+          groups = savedGroups ? JSON.parse(savedGroups) : JSON.parse(JSON.stringify(defaultGroups));
+          const savedTx = localStorage.getItem('pnr_transactions');
+          transactions = savedTx ? JSON.parse(savedTx) : [];
+        } catch (e) { 
+          services = [...defaultServices]; 
+          jobDrives = [...defaultJobDrives];
+          trainings = [...defaultTrainings];
+          groups = [...defaultGroups];
+          transactions = []; 
+        }
+      }
+      function saveServices() { localStorage.setItem('pnr_services', JSON.stringify(services)); }
+      function saveJobs() { localStorage.setItem('pnr_jobs', JSON.stringify(jobDrives)); }
+      function saveTrainings() { localStorage.setItem('pnr_trainings', JSON.stringify(trainings)); }
+      function saveGroups() { localStorage.setItem('pnr_groups', JSON.stringify(groups)); }
+      function saveTransactions() { localStorage.setItem('pnr_transactions', JSON.stringify(transactions)); }
+      loadData();
+
+      // ---------- routing and auth ----------
+      const contentDiv = document.getElementById('main-content');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function showToast(msg) {
+        const t = document.createElement('div'); t.className='toast'; 
+        t.innerText = msg;
+        document.body.appendChild(t); setTimeout(()=> t.remove(), 3000);
+      }
+
+      function requireAuth(next) {
+        if (sessionStorage.getItem('pnr_admin') === 'true') {
+          next();
+        } else {
+          window.location.hash = 'login';
+        }
+      }
+
+      function renderPage() {
+        let hash = window.location.hash.slice(1) || 'home';
+        const queryIndex = hash.indexOf('?');
+        let baseHash = queryIndex >= 0 ? hash.substring(0, queryIndex) : hash;
+
+        navLinks.forEach(l => l.classList.remove('active'));
+        document.querySelectorAll(`.nav-link[href="#${baseHash}"]`).forEach(l => l.classList.add('active'));
+
+        if (baseHash === 'home') renderHome();
+        else if (baseHash === 'service-detail') renderServiceDetail();
+        else if (baseHash === 'exam-notifications') renderExamNotifications();
+        else if (baseHash === 'pan-services') renderPanServices();
+        else if (baseHash === 'jobs') renderJobs();
+        else if (baseHash === 'training') renderTraining();
+        else if (baseHash === 'groups-apply') renderGroupsApply();
+        else if (baseHash === 'payments') renderPayments();
+        else if (baseHash === 'contact') renderContact();
+        else if (baseHash === 'faqs') renderFAQs();
+        else if (baseHash === 'privacy') renderPrivacy();
+        else if (baseHash === 'terms') renderTerms();
+        else if (baseHash === 'refund') renderRefund();
+        else if (baseHash === 'login') renderLogin();
+        else if (baseHash === 'admin') {
+          requireAuth(() => renderAdmin());
+        }
+        else renderHome();
+      }
+
+      // ---------- Login ----------
+      function renderLogin() {
+        contentDiv.innerHTML = `
+          <div class="login-box">
+            <h2 style="color:#151060; text-align:center;">Admin Login</h2>
+            <input type="password" id="login-pass" placeholder="Enter password" />
+            <button id="login-btn" class="btn btn-primary" style="width:100%">Login</button>
+            <p style="text-align:center; margin-top:1rem;">Use password: <strong>admin123</strong></p>
+          </div>
+        `;
+        document.getElementById('login-btn').addEventListener('click', () => {
+          const pass = document.getElementById('login-pass').value;
+          if (pass === 'admin123') {
+            sessionStorage.setItem('pnr_admin', 'true');
+            showToast('Login successful');
+            window.location.hash = 'admin';
+          } else {
+            alert('Wrong password');
+          }
+        });
+      }
+
+      // ---------- Home (with professional buttons and document upload) ----------
+      function renderHome() {
+        contentDiv.innerHTML = `
+          <div class="hero">
+            <h2>Online Services Made Simple</h2>
+            <p>Your Trusted Partner</p>
+            <div class="hero-buttons">
+              <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I%20need%20help%20with%20online%20services.%20Please%20guide%20me." target="_blank" class="btn btn-wa">WhatsApp</a>
+              <a href="#payments" class="btn btn-primary">Pay Now</a>
+              <button class="btn btn-outline" onclick="document.querySelector('.accordion-section').scrollIntoView({behavior:'smooth'})">Show Info</button>
+            </div>
+            <div class="alert-ticker">
+              <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop()" onmouseout="this.start()">
+                <span>📢 LAST DATE ALERTS</span> ICET 2025 ends Apr 30 | EAPCET ends Apr 15 | SSC CGL 2025 last date May 15 | 
+                <span>✨ NEW NOTIFICATIONS</span> RRB NTPC 2025 out | POLYCET notification | 
+                <span>📝 EXAM UPDATES</span> EAPCET exam from May 10 | ICET hall tickets soon | 
+                <span>🎓 SCHOLARSHIP UPDATES</span> Post-Matric Scholarship apply by May 31 | 
+                <span>🔥 WALK-IN DRIVES</span> Wipro, TCS this week
+              </marquee>
+            </div>
+          </div>
+
+          <!-- Quick action buttons for main sections (Primary + Outline mix) -->
+          <div class="quick-buttons">
+            <a href="#exam-notifications" class="btn btn-primary">📘 Entrance Exams</a>
+            <a href="#pan-services" class="btn btn-primary">🪪 Pan Apply</a>
+            <a href="#jobs" class="btn btn-primary">💼 Jobs</a>
+            <a href="#training" class="btn btn-primary">📚 Training</a>
+            <a href="#groups-apply" class="btn btn-primary">📋 Groups</a>
+            <a href="#payments" class="btn btn-primary">💰 Pay</a>
+            <a href="#contact" class="btn btn-primary">📞 Contact</a>
+            <a href="#refund" class="btn btn-primary">↩️ Refund</a>
+          </div>
+
+          <h2 style="margin: 2rem 0 1rem; color:#151060;">Popular Services</h2>
+          <div class="card-grid" id="home-services-grid"></div>
+
+          <!-- Document Upload Section -->
+          <div class="upload-area">
+            <h3 style="color:#151060; margin-bottom:1rem;">📎 Upload Your Documents</h3>
+            <p style="margin-bottom:1rem;">Support: PDF, JPG, PNG (max 10MB)</p>
+            <input type="file" id="fileUpload" multiple accept=".pdf,.jpg,.jpeg,.png">
+            <label for="fileUpload" class="upload-label">Choose Files</label>
+            <div id="uploadStatus" style="margin-top:1rem; font-size:0.9rem;"></div>
+          </div>
+
+          <!-- Accordion for important information (Toggle button example) -->
+          <div class="accordion-section">
+            <h2 style="color:#151060; margin: 2.5rem 0 1rem;">❗ Important Information</h2>
+            <div class="accordion-item" id="accordion1">
+              <div class="accordion-header">
+                <span>📅 Entrance Exam Important Dates</span>
+                <span class="accordion-icon">+</span>
+              </div>
+              <div class="accordion-content">
+                <p><strong>ICET 2025:</strong> Apply by Apr 30, exam in May<br>
+                <strong>EAPCET 2025:</strong> Apply by Apr 15, exam from May 10<br>
+                <strong>POLYCET 2025:</strong> Apply by May 20, exam in June<br>
+                <strong>SSC CGL 2025:</strong> Last date May 15<br>
+                Always check official websites for updates.</p>
+              </div>
+            </div>
+            <div class="accordion-item" id="accordion2">
+              <div class="accordion-header">
+                <span>📄 Document Requirements for PAN</span>
+                <span class="accordion-icon">+</span>
+              </div>
+              <div class="accordion-content">
+                <p>• Aadhaar card (mandatory)<br>• Proof of identity (Voter ID/Driving License)<br>• Address proof (utility bill/passport)<br>• Recent passport photo<br>• For correction: existing PAN card copy</p>
+              </div>
+            </div>
+            <div class="accordion-item" id="accordion3">
+              <div class="accordion-header">
+                <span>💡 Job Walk-in Tips</span>
+                <span class="accordion-icon">+</span>
+              </div>
+              <div class="accordion-content">
+                <p>• Carry multiple copies of resume<br>• Dress formally, reach early<br>• Research the company beforehand<br>• Keep all certificates (original + xerox)<br>• Follow up with HR after interview</p>
+              </div>
+            </div>
+            <div class="accordion-item" id="accordion4">
+              <div class="accordion-header">
+                <span>💳 How to Pay via PhonePe</span>
+                <span class="accordion-icon">+</span>
+              </div>
+              <div class="accordion-content">
+                <p>1. Go to <strong>Pay</strong> section.<br>2. Enter your name, mobile, service.<br>3. Enter amount (auto-filled for some services).<br>4. Click "Pay with PhonePe" – you'll be redirected to app.<br>5. After success, transaction is recorded automatically.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Popular services cards with two button types (Primary & Outline)
+        const grid = document.getElementById('home-services-grid');
+        const featured = services.slice(0, 6);
+        grid.innerHTML = featured.map(s => `
+          <div class="card" data-id="${s.id}">
+            <h3>${s.name}</h3>
+            <p>${(s.overview || '').substring(0,60)}…</p>
+            <div class="card-actions">
+              <button class="btn btn-primary apply-now" data-id="${s.id}">Apply Now</button>
+              <button class="btn btn-outline view-details" data-id="${s.id}">View Details</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Apply Now (primary) – could lead to payment or WhatsApp
+        document.querySelectorAll('.apply-now').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            // For demo, redirect to payments with service pre-filled
+            window.location.hash = `payments?service=${id}`;
+          });
+        });
+
+        // View Details (outline) – go to service detail
+        document.querySelectorAll('.view-details').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            window.location.hash = `service-detail?id=${id}`;
+          });
+        });
+
+        // Also make card click go to details (optional)
+        document.querySelectorAll('.card').forEach(c => {
+          c.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('btn')) {
+              const id = c.dataset.id;
+              window.location.hash = `service-detail?id=${id}`;
+            }
+          });
+        });
+
+        // Accordion toggles
+        document.querySelectorAll('.accordion-header').forEach(header => {
+          header.addEventListener('click', function() {
+            const item = this.closest('.accordion-item');
+            item.classList.toggle('active');
+            const icon = this.querySelector('.accordion-icon');
+            icon.textContent = item.classList.contains('active') ? '−' : '+';
+          });
+        });
+
+        // File upload handling (simple demo)
+        document.getElementById('fileUpload').addEventListener('change', function(e) {
+          const status = document.getElementById('uploadStatus');
+          if (this.files.length > 0) {
+            status.innerHTML = `✅ ${this.files.length} file(s) selected. Ready to upload.`;
+          } else {
+            status.innerHTML = '';
+          }
+        });
+      }
+
+      // ---------- Other render functions (updated with new button styles) ----------
+      function renderServiceDetail() {
+        const params = new URLSearchParams(window.location.hash.split('?')[1]);
+        const id = params.get('id');
+        const service = services.find(s => s.id === id);
+        if (!service) { contentDiv.innerHTML = '<p>Service not found.</p>'; return; }
+
+        const msg = `Hi PNR TECHNOLOGIES, I want help with ${service.name}. Please share eligibility, important dates, required documents, and fees.`;
+        document.getElementById('floating-send-message').href = `https://wa.me/918555064635?text=${encodeURIComponent(msg)}`;
+
+        const feeRows = service.fees ? Object.entries(service.fees).map(([k,v]) => `<tr><td>${k.toUpperCase()}</td><td>₹${v}</td></tr>`).join('') : '<tr><td>General</td><td>Contact us</td></tr>';
+        const datesHtml = service.dates ? `<div class="meta-item"><strong>Start:</strong> ${service.dates.start || 'N/A'}</div>
+          <div class="meta-item"><strong>End:</strong> ${service.dates.end || 'N/A'}</div>
+          <div class="meta-item"><strong>Late fee till:</strong> ${service.dates.lateFee || 'N/A'}</div>` : '';
+
+        contentDiv.innerHTML = `
+          <div class="detail-section">
+            <h2>${service.name}</h2>
+            <p><strong>Overview:</strong> ${service.overview}</p>
+            <div class="meta-grid">
+              <div class="meta-item"><strong>Eligibility</strong><br>${service.eligibility || '—'}</div>
+              <div class="meta-item"><strong>Documents</strong><br>${Array.isArray(service.documents) ? service.documents.join(', ') : service.documents}</div>
+            </div>
+            ${datesHtml ? `<div class="meta-grid">${datesHtml}</div>` : ''}
+            <h3>Fee Structure</h3>
+            <table class="fee-table"><tr><th>Category</th><th>Fee (₹)</th></tr>${feeRows}</table>
+            <h3>How to Apply</h3>
+            <p>${service.process || 'Contact us for assistance.'}</p>
+            <h3>Official Links</h3>
+            <p><a href="${service.officialUrl || '#'}" target="_blank" style="color:#1975CA;">Official Website</a> | <a href="${service.notificationUrl || '#'}" target="_blank" style="color:#1975CA;">Notification PDF</a></p>
+            <h3>FAQs</h3>
+            ${service.faqs ? service.faqs.map(f => `<p><strong>Q: ${f.q}</strong><br>A: ${f.a}</p>`).join('') : '<p>No FAQs added.</p>'}
+            <div class="disclaimer" style="background:rgba(205,203,214,0.6); border-left: 6px solid #1975CA; padding:1.5rem; border-radius:28px;">
+              Information is updated based on available notifications. Please verify with the official website for final confirmation. <br><small>Last updated: ${new Date().toLocaleDateString()}</small>
+            </div>
+            <div class="btn-group">
+              <a href="https://wa.me/918555064635?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-wa">WhatsApp</a>
+              <a href="#payments" class="btn btn-primary">Apply Now</a>
+              <a href="tel:+918555064635" class="btn btn-outline">Call Now</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderExamNotifications() {
+        const exams = services.filter(s => s.category === 'exam');
+        contentDiv.innerHTML = `<h2 style="color:#151060;">Entrance Exam Notifications</h2><div class="card-grid">${exams.map(s => `<div class="card" data-id="${s.id}"><h3>${s.name}</h3><p>Start: ${s.dates?.start || 'TBA'}<br>End: ${s.dates?.end || 'TBA'}</p><div class="card-actions"><button class="btn btn-primary apply-now" data-id="${s.id}">Apply Now</button><button class="btn btn-outline view-details" data-id="${s.id}">View Details</button></div></div>`).join('')}</div>`;
+        attachCardButtons();
+      }
+
+      function renderPanServices() {
+        const pans = services.filter(s => s.category === 'pan');
+        contentDiv.innerHTML = `<h2 style="color:#151060;">Pan Apply Services</h2><div class="card-grid">${pans.map(s => `<div class="card" data-id="${s.id}"><h3>${s.name}</h3><p>${s.overview}</p><div class="card-actions"><button class="btn btn-primary apply-now" data-id="${s.id}">Apply Now</button><button class="btn btn-outline view-details" data-id="${s.id}">View Details</button></div></div>`).join('')}</div>`;
+        attachCardButtons();
+      }
+
+      function renderJobs() {
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">🔥 Top Interviews, Walk-ins & Drives</h2>
+          <div class="card-grid" id="job-grid"></div>
+          <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I'm%20interested%20in%20job%20openings.%20Please%20share%20details." target="_blank" class="btn btn-wa">Instant Apply on WhatsApp</a>
+          </div>
+        `;
+        const grid = document.getElementById('job-grid');
+        grid.innerHTML = jobDrives.map(j => `
+          <div class="card" style="cursor:default;">
+            <h3>${j.company} - ${j.role}</h3>
+            <p><strong>📍 ${j.location}</strong><br>📅 ${j.date} at ${j.time}<br>🎓 ${j.eligibility}<br>📞 ${j.contact}</p>
+            <div class="card-actions">
+              <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I'm%20interested%20in%20${j.company}%20walk-in%20on%20${j.date}." target="_blank" class="btn btn-wa">Instant Apply</a>
+              <button class="btn btn-outline" onclick="alert('Contact ${j.contact} for details')">View Details</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderTraining() {
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">📚 Training & Internship Programs</h2>
+          <div class="card-grid" id="training-grid"></div>
+          <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I'm%20interested%20in%20training%20programs.%20Please%20send%20details." target="_blank" class="btn btn-wa">Enquire on WhatsApp</a>
+          </div>
+        `;
+        const grid = document.getElementById('training-grid');
+        grid.innerHTML = trainings.map(t => `
+          <div class="card" style="cursor:default;">
+            <h3>${t.title}</h3>
+            <p><strong>${t.provider}</strong><br>📅 ${t.duration} | ${t.mode}<br>💰 ${t.fee}<br>${t.overview}</p>
+            <div class="card-actions">
+              <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I%20want%20to%20know%20more%20about%20${t.title}." target="_blank" class="btn btn-wa">Enquire</a>
+              <button class="btn btn-outline" onclick="alert('Contact for details')">View Details</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderGroupsApply() {
+        const sscGroups = groups.filter(g => g.board === 'SSC');
+        const rrbGroups = groups.filter(g => g.board === 'RRB');
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">📋 Groups - Staff Selection & RRB</h2>
+          <h3 class="section-heading">SSC (Staff Selection Commission)</h3>
+          <div class="card-grid" id="ssc-grid"></div>
+          <h3 class="section-heading">RRB (Railway Recruitment Board)</h3>
+          <div class="card-grid" id="rrb-grid"></div>
+          <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I'm%20interested%20in%20SSC%20or%20RRB%20exam%20notifications." target="_blank" class="btn btn-wa">Enquire on WhatsApp</a>
+          </div>
+        `;
+        const sscGrid = document.getElementById('ssc-grid');
+        sscGrid.innerHTML = sscGroups.map(g => `
+          <div class="card" style="cursor:default;">
+            <h3>${g.exam}</h3>
+            <p><strong>Last Date:</strong> ${g.lastDate}<br><strong>Eligibility:</strong> ${g.eligibility}<br>${g.description}</p>
+            <div class="card-actions">
+              <a href="${g.applyLink}" target="_blank" class="btn btn-primary">Apply Online</a>
+              <button class="btn btn-outline" onclick="alert('Contact for assistance')">View Details</button>
+            </div>
+          </div>
+        `).join('');
+        const rrbGrid = document.getElementById('rrb-grid');
+        rrbGrid.innerHTML = rrbGroups.map(g => `
+          <div class="card" style="cursor:default;">
+            <h3>${g.exam}</h3>
+            <p><strong>Last Date:</strong> ${g.lastDate}<br><strong>Eligibility:</strong> ${g.eligibility}<br>${g.description}</p>
+            <div class="card-actions">
+              <a href="${g.applyLink}" target="_blank" class="btn btn-primary">Apply Online</a>
+              <button class="btn btn-outline" onclick="alert('Contact for assistance')">View Details</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderPayments() {
+        // Add dropdown button example: select service
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">Make Payment (PhonePe)</h2>
+          <div style="max-width:600px; background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;">
+            <label>Full Name</label><input id="pay-name" placeholder="Enter name" />
+            <label>Mobile Number</label><input id="pay-mobile" placeholder="10 digit mobile" />
+            <label>Select Service</label>
+            <select id="pay-service" class="btn-dropdown" style="appearance: none; padding: 1rem;">
+              ${services.map(s => `<option value="${s.id}">${s.name}</option>`)}
+            </select>
+            <label>Amount (₹)</label><input id="pay-amount" type="number" placeholder="Amount" />
+            <button id="pay-now-btn" class="btn btn-primary" style="width:100%">Pay with PhonePe</button>
+          </div>
+          <h3 style="margin-top:3rem; color:#151060;">Recent Transactions</h3>
+          <div id="txn-list" style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:1.5rem; border:2px solid #5A4692;"></div>
+        `;
+        document.getElementById('pay-service').addEventListener('change', (e) => {
+          const svc = services.find(s => s.id === e.target.value);
+          if (svc && svc.fees) {
+            const firstFee = Object.values(svc.fees)[0];
+            document.getElementById('pay-amount').value = firstFee || '';
+          }
+        });
+        document.getElementById('pay-now-btn').addEventListener('click', () => {
+          const name = document.getElementById('pay-name').value.trim();
+          const mobile = document.getElementById('pay-mobile').value.trim();
+          const serviceId = document.getElementById('pay-service').value;
+          const amount = document.getElementById('pay-amount').value;
+          if (!name || !mobile || !amount) { alert('Fill all fields'); return; }
+          const txn = { id: Date.now(), name, mobile, service: serviceId, amount, status: 'success', date: new Date().toLocaleString() };
+          transactions.push(txn);
+          saveTransactions();
+          showToast('Payment successful (mock). Transaction recorded.');
+          renderPayments();
+        });
+        const txnDiv = document.getElementById('txn-list');
+        if (transactions.length) {
+          txnDiv.innerHTML = `<ul style="list-style:none;">${transactions.slice(-5).reverse().map(t => `<li style="padding:1rem; border-bottom:1px solid #1975CA;">${t.date} - ${t.name} - ₹${t.amount} - ${t.status}</li>`).join('')}</ul>`;
+        } else txnDiv.innerHTML = '<p>No transactions yet.</p>';
+      }
+
+      function renderContact() {
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">Contact Us</h2>
+          <div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;">
+            <p><strong>Phone:</strong> <a href="tel:+918555064635" style="color:#1975CA;">+91 8555064635</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I%20need%20help." target="_blank" style="color:#1975CA;">Chat now</a></p>
+            <p><strong>Address:</strong> Online only · Telangana</p>
+            <form id="contactForm" style="margin-top:2rem;">
+              <label>Name</label><input id="con-name" />
+              <label>Message</label><textarea id="con-msg" rows="3"></textarea>
+              <button type="button" class="btn btn-primary" onclick="alert('Message sent (demo). We will contact you.')">Send</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderFAQs() { contentDiv.innerHTML = '<h2 style="color:#151060;">Frequently Asked Questions</h2><div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;"><p><strong>Q: How do I apply?</strong><br>A: Click WhatsApp or select service.</p><p><strong>Q: Payment modes?</strong><br>A: PhonePe only.</p></div>'; }
+      function renderPrivacy() { contentDiv.innerHTML = '<h2 style="color:#151060;">Privacy Policy</h2><div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;">We respect your data. (Standard policy text)</div>'; }
+      function renderTerms() { contentDiv.innerHTML = '<h2 style="color:#151060;">Terms & Conditions</h2><div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;">By using our services you agree…</div>'; }
+      function renderRefund() { contentDiv.innerHTML = '<h2 style="color:#151060;">Refund / Cancellation Policy</h2><div style="background:rgba(255,255,255,0.7); backdrop-filter:blur(10px); border-radius:48px; padding:2.5rem; border:2px solid #5A4692;">Refunds are processed within 7 days if service not delivered. (Policy details)</div>'; }
+
+      function attachCardButtons() {
+        document.querySelectorAll('.apply-now').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            window.location.hash = `payments?service=${id}`;
+          });
+        });
+        document.querySelectorAll('.view-details').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            window.location.hash = `service-detail?id=${id}`;
+          });
+        });
+        document.querySelectorAll('.card').forEach(c => {
+          c.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('btn')) {
+              const id = c.dataset.id;
+              window.location.hash = `service-detail?id=${id}`;
+            }
+          });
+        });
+      }
+
+      // ---------- Admin Panel (full, kept as before) ----------
+      function renderAdmin() {
+        let activeTab = 'services';
+
+        function renderAdminContent() {
+          if (activeTab === 'services') renderServicesAdmin();
+          else if (activeTab === 'jobs') renderJobsAdmin();
+          else if (activeTab === 'training') renderTrainingAdmin();
+          else if (activeTab === 'groups') renderGroupsAdmin();
+        }
+
+        contentDiv.innerHTML = `
+          <h2 style="color:#151060;">Admin Panel</h2>
+          <div class="admin-tabs">
+            <div class="admin-tab ${activeTab === 'services' ? 'active' : ''}" data-tab="services">Services</div>
+            <div class="admin-tab ${activeTab === 'jobs' ? 'active' : ''}" data-tab="jobs">Job Drives</div>
+            <div class="admin-tab ${activeTab === 'training' ? 'active' : ''}" data-tab="training">Training</div>
+            <div class="admin-tab ${activeTab === 'groups' ? 'active' : ''}" data-tab="groups">Groups</div>
+          </div>
+          <div id="admin-tab-content"></div>
+        `;
+
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+          tab.addEventListener('click', (e) => {
+            activeTab = e.target.dataset.tab;
+            renderAdminContent();
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            e.target.classList.add('active');
+          });
+        });
+
+        function renderServicesAdmin() {
+          const contentDivTab = document.getElementById('admin-tab-content');
+          contentDivTab.innerHTML = `
+            <button id="add-service-btn" class="btn btn-primary">+ Add New Service</button>
+            <div id="admin-service-list" style="margin-top:2rem;"></div>
+            <div id="admin-edit-form" class="admin-section hidden"></div>
+          `;
+          renderServiceList();
+          document.getElementById('add-service-btn').addEventListener('click', () => showEditForm(null));
+
+          function renderServiceList() {
+            const listDiv = document.getElementById('admin-service-list');
+            listDiv.innerHTML = services.map(s => `
+              <div class="service-row">
+                <span><b>${s.name}</b> (${s.category})</span>
+                <div><button class="edit-service-btn" data-id="${s.id}">Edit</button> <button class="delete-service-btn" data-id="${s.id}">Delete</button></div>
+              </div>
+            `).join('');
+            document.querySelectorAll('.edit-service-btn').forEach(b => b.addEventListener('click', (e) => showEditForm(e.target.dataset.id)));
+            document.querySelectorAll('.delete-service-btn').forEach(b => b.addEventListener('click', (e) => { if (confirm('Delete?')) { services = services.filter(s => s.id !== e.target.dataset.id); saveServices(); renderServiceList(); } }));
+          }
+
+          function showEditForm(id) {
+            const service = services.find(s => s.id === id) || { id: '', name: '', category: 'telangana', overview: '', eligibility: '', documents: [], process: '', dates: { start: '', end: '', lateFee: '' }, fees: { general: 0 }, officialUrl: '', notificationUrl: '', faqs: [] };
+            const formDiv = document.getElementById('admin-edit-form');
+            formDiv.classList.remove('hidden');
+            formDiv.innerHTML = `
+              <h3>${id ? 'Edit Service' : 'New Service'}</h3>
+              <label>Service ID (unique, no spaces)</label>
+              <input type="text" id="edit-id" value="${service.id}" placeholder="e.g. icet" ${id ? 'readonly' : ''} />
+              <label>Service Name</label><input type="text" id="edit-name" value="${service.name || ''}" />
+              <label>Category (exam / pan / telangana)</label><input type="text" id="edit-cat" value="${service.category || 'telangana'}" />
+              <label>Overview</label><textarea id="edit-overview" rows="2">${service.overview || ''}</textarea>
+              <label>Eligibility</label><textarea id="edit-eligibility" rows="2">${service.eligibility || ''}</textarea>
+              <label>Documents (comma separated)</label><input type="text" id="edit-docs" value="${Array.isArray(service.documents) ? service.documents.join(', ') : service.documents || ''}" />
+              <label>Process / How to Apply</label><textarea id="edit-process" rows="3">${service.process || ''}</textarea>
+              <label>Start Date</label><input type="text" id="edit-start" value="${service.dates?.start || ''}" />
+              <label>End Date</label><input type="text" id="edit-end" value="${service.dates?.end || ''}" />
+              <label>Late Fee Date</label><input type="text" id="edit-late" value="${service.dates?.lateFee || ''}" />
+              <label>Fees (JSON format)</label><textarea id="edit-fees" rows="3">${JSON.stringify(service.fees || {})}</textarea>
+              <label>Official URL</label><input type="text" id="edit-official" value="${service.officialUrl || ''}" />
+              <label>Notification URL</label><input type="text" id="edit-notify" value="${service.notificationUrl || ''}" />
+              <label>FAQs (JSON array)</label><textarea id="edit-faqs" rows="4">${JSON.stringify(service.faqs || [])}</textarea>
+              <button id="save-service" class="btn btn-primary">Save Service</button>
+              <button id="cancel-edit" class="btn btn-outline">Cancel</button>
+            `;
+            document.getElementById('save-service').addEventListener('click', () => {
+              try {
+                const updated = {
+                  id: document.getElementById('edit-id').value.trim(),
+                  name: document.getElementById('edit-name').value.trim(),
+                  category: document.getElementById('edit-cat').value.trim(),
+                  overview: document.getElementById('edit-overview').value.trim(),
+                  eligibility: document.getElementById('edit-eligibility').value.trim(),
+                  documents: document.getElementById('edit-docs').value.split(',').map(s=>s.trim()).filter(s=>s),
+                  process: document.getElementById('edit-process').value.trim(),
+                  dates: { start: document.getElementById('edit-start').value, end: document.getElementById('edit-end').value, lateFee: document.getElementById('edit-late').value },
+                  fees: JSON.parse(document.getElementById('edit-fees').value || '{}'),
+                  officialUrl: document.getElementById('edit-official').value,
+                  notificationUrl: document.getElementById('edit-notify').value,
+                  faqs: JSON.parse(document.getElementById('edit-faqs').value || '[]')
+                };
+                if (!updated.id) { alert('Service ID is required'); return; }
+                const index = services.findIndex(s => s.id === updated.id);
+                if (index >= 0) services[index] = updated; else services.push(updated);
+                saveServices();
+                renderServicesAdmin();
+                showToast('Service saved');
+              } catch (e) { alert('Invalid JSON in fees or FAQs: ' + e.message); }
+            });
+            document.getElementById('cancel-edit').addEventListener('click', () => { formDiv.classList.add('hidden'); });
+          }
+        }
+
+        function renderJobsAdmin() {
+          const contentDivTab = document.getElementById('admin-tab-content');
+          contentDivTab.innerHTML = `
+            <button id="add-job-btn" class="btn btn-primary">+ Add New Job Drive</button>
+            <div id="admin-job-list" style="margin-top:2rem;"></div>
+            <div id="admin-job-form" class="admin-section hidden"></div>
+          `;
+          renderJobList();
+
+          function renderJobList() {
+            const listDiv = document.getElementById('admin-job-list');
+            listDiv.innerHTML = jobDrives.map(j => `
+              <div class="service-row">
+                <span><b>${j.company} - ${j.role}</b> (${j.date})</span>
+                <div><button class="edit-job-btn" data-id="${j.id}">Edit</button> <button class="delete-job-btn" data-id="${j.id}">Delete</button></div>
+              </div>
+            `).join('');
+            document.querySelectorAll('.edit-job-btn').forEach(b => b.addEventListener('click', (e) => showJobForm(e.target.dataset.id)));
+            document.querySelectorAll('.delete-job-btn').forEach(b => b.addEventListener('click', (e) => { if (confirm('Delete?')) { jobDrives = jobDrives.filter(j => j.id !== e.target.dataset.id); saveJobs(); renderJobList(); } }));
+          }
+
+          function showJobForm(id) {
+            const job = jobDrives.find(j => j.id === id) || { id: '', company: '', role: '', location: '', date: '', time: '', eligibility: '', contact: '' };
+            const formDiv = document.getElementById('admin-job-form');
+            formDiv.classList.remove('hidden');
+            formDiv.innerHTML = `
+              <h3>${id ? 'Edit Job Drive' : 'New Job Drive'}</h3>
+              <label>Job ID</label><input type="text" id="job-id" value="${job.id}" ${id ? 'readonly' : ''} />
+              <label>Company</label><input type="text" id="job-company" value="${job.company}" />
+              <label>Role</label><input type="text" id="job-role" value="${job.role}" />
+              <label>Location</label><input type="text" id="job-location" value="${job.location}" />
+              <label>Date</label><input type="text" id="job-date" value="${job.date}" />
+              <label>Time</label><input type="text" id="job-time" value="${job.time}" />
+              <label>Eligibility</label><input type="text" id="job-eligibility" value="${job.eligibility}" />
+              <label>Contact</label><input type="text" id="job-contact" value="${job.contact}" />
+              <button id="save-job" class="btn btn-primary">Save Job</button>
+              <button id="cancel-job" class="btn btn-outline">Cancel</button>
+            `;
+            document.getElementById('save-job').addEventListener('click', () => {
+              const updated = {
+                id: document.getElementById('job-id').value.trim(),
+                company: document.getElementById('job-company').value.trim(),
+                role: document.getElementById('job-role').value.trim(),
+                location: document.getElementById('job-location').value.trim(),
+                date: document.getElementById('job-date').value.trim(),
+                time: document.getElementById('job-time').value.trim(),
+                eligibility: document.getElementById('job-eligibility').value.trim(),
+                contact: document.getElementById('job-contact').value.trim()
+              };
+              if (!updated.id) { alert('Job ID is required'); return; }
+              const index = jobDrives.findIndex(j => j.id === updated.id);
+              if (index >= 0) jobDrives[index] = updated; else jobDrives.push(updated);
+              saveJobs();
+              renderJobsAdmin();
+              showToast('Job saved');
+            });
+            document.getElementById('cancel-job').addEventListener('click', () => { formDiv.classList.add('hidden'); });
+          }
+          document.getElementById('add-job-btn').addEventListener('click', () => showJobForm(null));
+        }
+
+        function renderTrainingAdmin() {
+          const contentDivTab = document.getElementById('admin-tab-content');
+          contentDivTab.innerHTML = `
+            <button id="add-training-btn" class="btn btn-primary">+ Add New Training</button>
+            <div id="admin-training-list" style="margin-top:2rem;"></div>
+            <div id="admin-training-form" class="admin-section hidden"></div>
+          `;
+          renderTrainingList();
+
+          function renderTrainingList() {
+            const listDiv = document.getElementById('admin-training-list');
+            listDiv.innerHTML = trainings.map(t => `
+              <div class="service-row">
+                <span><b>${t.title}</b> (${t.provider})</span>
+                <div><button class="edit-training-btn" data-id="${t.id}">Edit</button> <button class="delete-training-btn" data-id="${t.id}">Delete</button></div>
+              </div>
+            `).join('');
+            document.querySelectorAll('.edit-training-btn').forEach(b => b.addEventListener('click', (e) => showTrainingForm(e.target.dataset.id)));
+            document.querySelectorAll('.delete-training-btn').forEach(b => b.addEventListener('click', (e) => { if (confirm('Delete?')) { trainings = trainings.filter(t => t.id !== e.target.dataset.id); saveTrainings(); renderTrainingList(); } }));
+          }
+
+          function showTrainingForm(id) {
+            const training = trainings.find(t => t.id === id) || { id: '', title: '', provider: '', duration: '', mode: '', fee: '', overview: '' };
+            const formDiv = document.getElementById('admin-training-form');
+            formDiv.classList.remove('hidden');
+            formDiv.innerHTML = `
+              <h3>${id ? 'Edit Training' : 'New Training'}</h3>
+              <label>Training ID</label><input type="text" id="training-id" value="${training.id}" ${id ? 'readonly' : ''} />
+              <label>Title</label><input type="text" id="training-title" value="${training.title}" />
+              <label>Provider</label><input type="text" id="training-provider" value="${training.provider}" />
+              <label>Duration</label><input type="text" id="training-duration" value="${training.duration}" />
+              <label>Mode</label><input type="text" id="training-mode" value="${training.mode}" />
+              <label>Fee</label><input type="text" id="training-fee" value="${training.fee}" />
+              <label>Overview</label><textarea id="training-overview" rows="3">${training.overview}</textarea>
+              <button id="save-training" class="btn btn-primary">Save Training</button>
+              <button id="cancel-training" class="btn btn-outline">Cancel</button>
+            `;
+            document.getElementById('save-training').addEventListener('click', () => {
+              const updated = {
+                id: document.getElementById('training-id').value.trim(),
+                title: document.getElementById('training-title').value.trim(),
+                provider: document.getElementById('training-provider').value.trim(),
+                duration: document.getElementById('training-duration').value.trim(),
+                mode: document.getElementById('training-mode').value.trim(),
+                fee: document.getElementById('training-fee').value.trim(),
+                overview: document.getElementById('training-overview').value.trim()
+              };
+              if (!updated.id) { alert('Training ID is required'); return; }
+              const index = trainings.findIndex(t => t.id === updated.id);
+              if (index >= 0) trainings[index] = updated; else trainings.push(updated);
+              saveTrainings();
+              renderTrainingAdmin();
+              showToast('Training saved');
+            });
+            document.getElementById('cancel-training').addEventListener('click', () => { formDiv.classList.add('hidden'); });
+          }
+          document.getElementById('add-training-btn').addEventListener('click', () => showTrainingForm(null));
+        }
+
+        function renderGroupsAdmin() {
+          const contentDivTab = document.getElementById('admin-tab-content');
+          contentDivTab.innerHTML = `
+            <button id="add-group-btn" class="btn btn-primary">+ Add New Group Notification</button>
+            <div id="admin-group-list" style="margin-top:2rem;"></div>
+            <div id="admin-group-form" class="admin-section hidden"></div>
+          `;
+          renderGroupList();
+
+          function renderGroupList() {
+            const listDiv = document.getElementById('admin-group-list');
+            listDiv.innerHTML = groups.map(g => `
+              <div class="service-row">
+                <span><b>${g.board} - ${g.exam}</b> (Last: ${g.lastDate})</span>
+                <div><button class="edit-group-btn" data-id="${g.id}">Edit</button> <button class="delete-group-btn" data-id="${g.id}">Delete</button></div>
+              </div>
+            `).join('');
+            document.querySelectorAll('.edit-group-btn').forEach(b => b.addEventListener('click', (e) => showGroupForm(e.target.dataset.id)));
+            document.querySelectorAll('.delete-group-btn').forEach(b => b.addEventListener('click', (e) => { if (confirm('Delete?')) { groups = groups.filter(g => g.id !== e.target.dataset.id); saveGroups(); renderGroupList(); } }));
+          }
+
+          function showGroupForm(id) {
+            const group = groups.find(g => g.id === id) || { id: '', board: 'SSC', exam: '', lastDate: '', eligibility: '', applyLink: '', description: '' };
+            const formDiv = document.getElementById('admin-group-form');
+            formDiv.classList.remove('hidden');
+            formDiv.innerHTML = `
+              <h3>${id ? 'Edit Group Notification' : 'New Group Notification'}</h3>
+              <label>ID</label><input type="text" id="group-id" value="${group.id}" ${id ? 'readonly' : ''} />
+              <label>Board (SSC/RRB)</label><input type="text" id="group-board" value="${group.board}" />
+              <label>Exam Name</label><input type="text" id="group-exam" value="${group.exam}" />
+              <label>Last Date</label><input type="text" id="group-lastdate" value="${group.lastDate}" />
+              <label>Eligibility</label><input type="text" id="group-eligibility" value="${group.eligibility}" />
+              <label>Apply Link</label><input type="text" id="group-applylink" value="${group.applyLink}" />
+              <label>Description</label><textarea id="group-description" rows="2">${group.description}</textarea>
+              <button id="save-group" class="btn btn-primary">Save Group</button>
+              <button id="cancel-group" class="btn btn-outline">Cancel</button>
+            `;
+            document.getElementById('save-group').addEventListener('click', () => {
+              const updated = {
+                id: document.getElementById('group-id').value.trim(),
+                board: document.getElementById('group-board').value.trim(),
+                exam: document.getElementById('group-exam').value.trim(),
+                lastDate: document.getElementById('group-lastdate').value.trim(),
+                eligibility: document.getElementById('group-eligibility').value.trim(),
+                applyLink: document.getElementById('group-applylink').value.trim(),
+                description: document.getElementById('group-description').value.trim()
+              };
+              if (!updated.id) { alert('ID is required'); return; }
+              const index = groups.findIndex(g => g.id === updated.id);
+              if (index >= 0) groups[index] = updated; else groups.push(updated);
+              saveGroups();
+              renderGroupsAdmin();
+              showToast('Group saved');
+            });
+            document.getElementById('cancel-group').addEventListener('click', () => { formDiv.classList.add('hidden'); });
+          }
+          document.getElementById('add-group-btn').addEventListener('click', () => showGroupForm(null));
+        }
+
+        renderServicesAdmin();
+      }
+
+      window.addEventListener('hashchange', renderPage);
+      renderPage();
+
+      window.addEventListener('hashchange', () => {
+        if (!window.location.hash.startsWith('#service-detail')) {
+          document.getElementById('floating-send-message').href = 'https://wa.me/918555064635?text=Hi%20PNR%20TECHNOLOGIES%2C%20I%20need%20help%20with%20online%20services.%20Please%20guide%20me.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
